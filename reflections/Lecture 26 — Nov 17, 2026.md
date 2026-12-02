@@ -28,7 +28,6 @@
   - Group 4's median filter uses a pixel's neighbourhood like convolution (Lecture 22), but sorts the neighbours and takes the middle value instead of a weighted sum.
   - Thresholding appears in Groups 1, 9, and 10 (grayscale → binary foreground/background).
   - Group 8's JPEG quality slider = the lossy trade-off from Lecture 24.
-- **Our project (Group 7):** final commit "Final Presentation" pushed Nov 16. The 16 × 16 image is 768 bytes as raw RGB (Lecture 23). As files: PNG 352 bytes, JPEG 659, GIF 1,087. Only PNG beat the raw data. In the JPEG only 34 bytes are image data; the rest are markers, headers, and tables. The GIF palette alone is 768 bytes. PNG and JPEG are big-endian, GIF little-endian.
 - File size depends on the overhead a format carries (tables, palettes), not just the pixels. On a tiny image the overhead dominates.
 - Lecture 20's repository standards showed up: Group 2 has a CI badge, Group 10's README shows 32 JUnit tests passing, ours has a results table and build/run instructions.
 - A clear README is what let me follow the cabin presentations at all, but a README shows *what* a project does, not *why* it was built that way.
