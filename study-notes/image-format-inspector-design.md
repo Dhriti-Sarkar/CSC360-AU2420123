@@ -49,5 +49,16 @@ From the Oracle "Data Streams" tutorial:
 - A binary stream carries no type information: it doesn't say what each value is or where it starts. That knowledge has to come from the format specification, which is exactly what each inspector encodes.
 - `DataInputStream` always reads **big-endian**. That fits PNG and JPEG, but GIF is little-endian, so for GIF use `ByteBuffer.order(ByteOrder.LITTLE_ENDIAN)` or swap the bytes ([byte-order-and-endianness](byte-order-and-endianness.md)).
 
+## Final results (from the project README, presented Nov 17)
+
+| Version | Size | Notes |
+|---|---|---|
+| Raw RGB | 768 bytes | 16 × 16 × 3 |
+| PNG | 352 bytes | Only format smaller than the raw data (lossless DEFLATE on a smooth gradient) |
+| JPEG | 659 bytes | Only 34 bytes are image data; the rest are markers, headers, and tables |
+| GIF | 1,087 bytes | The colour palette alone is 768 bytes (256 entries × 3) |
+
+On a tiny image, the fixed overhead of a format (tables, palettes, headers) dominates. File size depends on what a format carries, not only on the pixels. Byte order: PNG and JPEG big-endian, GIF little-endian.
+
 ## Key takeaway
 > One shared test image, one inspector per format, and a strict "every byte in exactly one segment" rule turn three opaque files into tables you can read and check by hand.
